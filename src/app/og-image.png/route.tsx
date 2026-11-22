@@ -1,12 +1,18 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { OG_IMAGE } from "@/lib/site";
 
-export const alt = "«Алёнушка» бөбекжай-балабақшасы — Өрікті ауылы";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+/**
+ * Картинка для превью ссылки (Open Graph / WhatsApp / Telegram) — out/og-image.png.
+ * Генерируется один раз при сборке (output: "export"). Файл с расширением .png нужен,
+ * чтобы GitHub Pages отдавал его с типом image/png (у opengraph-image расширения нет).
+ */
+export const dynamic = "force-static";
 
-export default async function OpengraphImage() {
+const size = { width: OG_IMAGE.width, height: OG_IMAGE.height };
+
+export async function GET() {
   const dir = path.join(process.cwd(), "src/app/_og");
   const [comfortaa, nunito] = await Promise.all([
     readFile(path.join(dir, "Comfortaa-700.ttf")),

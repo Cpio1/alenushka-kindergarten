@@ -1,4 +1,5 @@
 import { localDocuments } from "./media";
+import { withBasePath } from "./site";
 
 /**
  * Официальные документы детского сада.
@@ -50,7 +51,9 @@ function driveDownload(url: string) {
 
 function build(): DocumentItem[] {
   const localSrc = new Set(localDocuments.map((d) => decodeURIComponent(d.src)));
+  // Локальные пути ("/documents/…") дополняем basePath, ссылки на Drive и другие сайты не трогаем.
   const manual = manualDocuments
+    .map((d) => (d.source === "local" ? { ...d, url: withBasePath(d.url), downloadUrl: d.downloadUrl && withBasePath(d.downloadUrl) } : d))
     .filter((d) => d.source !== "local" || localSrc.has(decodeURIComponent(d.url)))
     .map((d) => {
       const local = localDocuments.find((l) => decodeURIComponent(l.src) === decodeURIComponent(d.url));

@@ -1,6 +1,30 @@
 /** Единый источник контактных данных и ссылок. */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alenushka-landing.vercel.app";
+/**
+ * Полный адрес сайта (без завершающего «/»). Задаётся при сборке в next.config.ts:
+ * GitHub Pages — https://cpio1.github.io/alenushka-kindergarten, позже — собственный домен.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+
+/** Подпуть сайта ("" на собственном домене, "/alenushka-kindergarten" на GitHub Pages). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Добавляет BASE_PATH к локальному пути из public/ ("/gallery/a.jpg" → "/alenushka-kindergarten/gallery/a.jpg"). */
+export function withBasePath(src: string): string;
+export function withBasePath(src: string | null): string | null;
+export function withBasePath(src: string | null) {
+  if (!src || !src.startsWith("/") || src.startsWith("//")) return src;
+  if (BASE_PATH && (src === BASE_PATH || src.startsWith(`${BASE_PATH}/`))) return src;
+  return `${BASE_PATH}${src}`;
+}
+
+/** Картинка превью ссылки, генерируется в src/app/og-image.png/route.tsx. */
+export const OG_IMAGE = {
+  path: "/og-image.png",
+  alt: "«Алёнушка» бөбекжай-балабақшасы — Өрікті ауылы",
+  width: 1200,
+  height: 630,
+} as const;
 
 export const site = {
   legalName: "ТОО «Детский ясли-сад „Алёнушка“»",

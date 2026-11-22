@@ -22,13 +22,25 @@ function persist(lang: Lang) {
   }
 }
 
-function hasLangCookie() {
-  return document.cookie.split("; ").some((c) => c.startsWith(`${LANG_COOKIE}=`));
+function readStoredLang(): Lang | null {
+  const fromCookie = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${LANG_COOKIE}=`))
+    ?.split("=")[1];
+  if (fromCookie === "kk" || fromCookie === "ru") return fromCookie;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "kk" || stored === "ru") return stored;
+  } catch {
+    /* приватный режим */
+  }
+  return null;
 }
 
 /**
- * Язык приходит с сервера (cookie), поэтому серверный HTML и первая отрисовка на клиенте совпадают:
- * нет мигания языка и ошибок гидратации. По умолчанию — русский.
+ * Сайт — статический HTML (GitHub Pages), он собирается на языке по умолчанию (русский).
+ * Первая отрисовка на клиенте совпадает с HTML (нет ошибок гидратации),
+ * затем сразу применяется язык, сохранённый посетителем в cookie / localStorage.
  */
 export function LangProvider({ initial, children }: { initial: Lang; children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initial);
@@ -39,17 +51,11 @@ export function LangProvider({ initial, children }: { initial: Lang; children: R
   }, []);
 
   useEffect(() => {
-    // Посетители, выбравшие язык до перехода на cookie, — переносим выбор из localStorage.
-    if (hasLangCookie()) return;
-    let stored: string | null = null;
-    try {
-      stored = window.localStorage.getItem(STORAGE_KEY);
-    } catch {}
-    if (stored === "kk" || stored === "ru") {
-      persist(stored);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- одноразовая миграция сохранённого выбора
-      if (stored !== initial) setLangState(stored);
-    }
+    const stored = readStoredLang();
+    if (!stored) return;
+    persist(stored); // синхронизируем cookie и localStorage
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- восстановление сохранённого выбора после гидратации
+    if (stored !== initial) setLangState(stored);
   }, [initial]);
 
   useEffect(() => {
