@@ -9,6 +9,7 @@ import { Food } from "@/components/sections/Food";
 import { Gallery } from "@/components/sections/Gallery";
 import { Groups } from "@/components/sections/Groups";
 import { Hero } from "@/components/sections/Hero";
+import { kk } from "@/lib/i18n/kk";
 import { site, SITE_URL } from "@/lib/site";
 
 const jsonLd = {
@@ -16,6 +17,7 @@ const jsonLd = {
   "@type": "ChildCare",
   name: "Детский ясли-сад «Алёнушка»",
   legalName: site.legalName,
+  alternateName: [kk.legalName],
   url: SITE_URL,
   telephone: site.phones.map((p) => p.e164),
   sameAs: [site.instagram.url],

@@ -34,6 +34,9 @@ export function About() {
             <div className="reveal -mt-2 space-y-3 text-[clamp(1rem,0.96rem+0.2vw,1.1rem)] leading-relaxed text-ink lg:-mt-4">
               <p>{a.lead}</p>
               <p className="text-ink-soft">{a.text}</p>
+              <p className="text-[14.5px] text-ink-soft">
+                {a.legalLabel}: <span className="font-bold text-ink">{t.legalName}</span>
+              </p>
             </div>
           </div>
 

@@ -28,7 +28,7 @@ export function Footer() {
           >
             <Logo />
           </a>
-          <p className="mt-4 max-w-xs text-[14px] text-white/75">{site.legalName}</p>
+          <p className="mt-4 max-w-xs text-[14px] text-white/75">{t.legalName}</p>
         </div>
 
         <nav aria-label={t.footer.nav}>
@@ -81,7 +81,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between md:col-span-3">
           <p>
-            © {year} {site.legalName}. {t.footer.rights}
+            © {year} {t.legalName}. {t.footer.rights}
           </p>
           <a
             href="#top"

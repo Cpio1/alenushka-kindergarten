@@ -20,9 +20,34 @@ import { withBasePath } from "./site";
  *    }
  *    Для Google Drive кнопка «Скачать» строится автоматически.
  *
+ * 3) Отдельный файл из Облака Mail.ru — публичная ссылка на файл
+ *    (в облаке: «Поделиться» → «Доступ по ссылке»):
+ *    {
+ *      id: "license",
+ *      category: "license",
+ *      title: { ru: "<точное название документа>", kk: "<точное название документа>" },
+ *      url: "https://cloud.mail.ru/public/XXXX/YYYYYYY",
+ *      source: "link",
+ *    }
+ *
  * Локальные файлы, которых нет в public/documents, на сайте не показываются —
  * поэтому неработающих ссылок не бывает.
  */
+
+/**
+ * Публичная папка с документами в Облаке Mail.ru.
+ *
+ * Укажите ссылку вида "https://cloud.mail.ru/public/XXXX/YYYYYYY"
+ * (в облаке: папка → «Поделиться» → «Доступ по ссылке»).
+ * Ссылки на личное облако (cloud.mail.ru/home/...) другим посетителям недоступны,
+ * поэтому они игнорируются — кнопка появится только для публичной ссылки.
+ */
+const DOCUMENTS_FOLDER_URL: string | null = null;
+
+const isPublicMailRu = (url: string | null): url is string => !!url && /^https:\/\/cloud\.mail\.ru\/public\/[^\s]+$/.test(url);
+
+/** Публичная папка с документами (или null, если ссылка ещё не предоставлена). */
+export const documentsFolderUrl: string | null = isPublicMailRu(DOCUMENTS_FOLDER_URL) ? DOCUMENTS_FOLDER_URL : null;
 export type DocumentCategory = "license" | "organization" | "founding" | "other";
 export type DocumentSource = "local" | "drive" | "link";
 
