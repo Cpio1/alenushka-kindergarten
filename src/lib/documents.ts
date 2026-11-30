@@ -42,7 +42,7 @@ import { withBasePath } from "./site";
  * Ссылки на личное облако (cloud.mail.ru/home/...) другим посетителям недоступны,
  * поэтому они игнорируются — кнопка появится только для публичной ссылки.
  */
-const DOCUMENTS_FOLDER_URL: string | null = null;
+const DOCUMENTS_FOLDER_URL: string | null = "https://cloud.mail.ru/public/UYeB/oYG9kH7s1";
 
 const isPublicMailRu = (url: string | null): url is string => !!url && /^https:\/\/cloud\.mail\.ru\/public\/[^\s]+$/.test(url);
 

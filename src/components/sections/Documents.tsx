@@ -102,7 +102,7 @@ export function Documents() {
                 className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-sky-deep px-5 text-[15px] font-extrabold text-white transition hover:brightness-110"
               >
                 <ExternalLink className="size-4" aria-hidden />
-                {d.open}
+                {d.folderOpen}
               </a>
             </div>
           )}
