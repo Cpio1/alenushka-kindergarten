@@ -47,7 +47,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       title: d.meta.title,
       description: d.meta.description,
-      siteName: lang === "kk" ? "«Алёнушка» бөбекжай-балабақшасы" : "Детский ясли-сад «Алёнушка»",
+      siteName: d.legalName,
       locale: lang === "kk" ? "kk_KZ" : "ru_RU",
       alternateLocale: [lang === "kk" ? "ru_RU" : "kk_KZ"],
       type: "website",

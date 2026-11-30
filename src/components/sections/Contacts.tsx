@@ -24,7 +24,8 @@ export function Contacts() {
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-4">
             {/* адрес */}
             <Card className="sm:col-span-2" icon={<MapPin className="size-5" aria-hidden />} chip="bg-coral-soft text-coral-deep" title={c.address}>
-              <address className="not-italic text-[15.5px] font-bold leading-snug text-ink">{c.addressValue}</address>
+              <p className="text-[13.5px] font-bold leading-snug text-ink-soft">{t.legalName}</p>
+              <address className="mt-1 not-italic text-[15.5px] font-bold leading-snug text-ink">{c.addressValue}</address>
             </Card>
 
             {/* телефоны */}

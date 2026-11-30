@@ -28,7 +28,7 @@ export const OG_IMAGE = {
 
 export const site = {
   /** Официальное название (RU). Казахский вариант — `legalName` в src/lib/i18n/kk.ts. */
-  legalName: "ТОО «Детский ясли-сад „Алёнушка“»",
+  legalName: "ТОО \"Детский ясли-сад \"Алёнушка\"",
   brand: "Алёнушка",
   phones: [
     { display: "+7 747 367 24 81", e164: "+77473672481", wa: "77473672481" },
