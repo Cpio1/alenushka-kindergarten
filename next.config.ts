@@ -4,23 +4,20 @@ import type { NextConfig } from "next";
  * Статический сайт для GitHub Pages (папка `out/`, без Node.js-сервера).
  *
  * BASE_PATH — подпуть, по которому открывается сайт:
- *   • https://cpio1.github.io/alenushka-kindergarten/ → "/alenushka-kindergarten" (по умолчанию для сборки);
- *   • собственный домен (например, alenushka.edu.kz)   → "" (пустая строка).
- * В GitHub Actions значение подставляется автоматически из настроек Pages
- * (actions/configure-pages), поэтому после подключения домена ничего менять не нужно.
+ *   • собственный домен https://alenushka-balabaksha.edu.kz/ → "" (по умолчанию);
+ *   • адрес вида https://cpio1.github.io/alenushka-kindergarten/ → "/alenushka-kindergarten".
  *
  * SITE_URL — полный адрес сайта для SEO (canonical, Open Graph, sitemap, robots).
  */
-const REPO_BASE_PATH = "/alenushka-kindergarten";
-const isDev = process.env.NODE_ENV !== "production";
+const DEFAULT_SITE_URL = "https://alenushka-balabaksha.edu.kz";
 
 const normalizeBasePath = (value: string) => {
   const trimmed = value.trim().replace(/\/+$/, "");
   return trimmed && !trimmed.startsWith("/") ? `/${trimmed}` : trimmed;
 };
 
-const basePath = normalizeBasePath(process.env.BASE_PATH ?? (isDev ? "" : REPO_BASE_PATH));
-const siteUrl = (process.env.SITE_URL ?? `https://cpio1.github.io${basePath}`).replace(/\/+$/, "");
+const basePath = normalizeBasePath(process.env.BASE_PATH ?? "");
+const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "export",
